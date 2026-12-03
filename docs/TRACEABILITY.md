@@ -34,3 +34,5 @@ Every inherited and amended requirement has a local backlog issue and planned va
 | EVAL-007 | FFI-010 | Credential-free mocks and separately budgeted live runs | Planned |
 
 Sprint 01 increment 02 evidence: `tests/test_package.py` (7 cases), `tests/test_boundaries.py` (7 cases), `scripts/check_requirements.py`, `scripts/check_boundaries.py`, `scripts/smoke_wheel.py`; locked sync, Ruff, mypy and build passed locally. NFR-04 uses ignore rules; comprehensive secret audit remains in increment 04.
+
+Sprint 01 increment 03 evidence (NFR-01/05, preparation only for FR-07/08): `frontend/src/App.test.tsx` has two passing rendered-component checks; locked offline npm ci, strict TypeScript and Vite production build passed. No dashboard functionality implemented.

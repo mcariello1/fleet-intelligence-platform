@@ -19,3 +19,7 @@ Preserve v1.0 byte-for-byte. The approved v1.1 amendment supersedes conflicting 
 ## ADR-005 — Frontend and CI scope
 
 Use minimal React/TypeScript/Vite, an automated rendered-component smoke test, and a production build. Initial GitHub Actions runs foundation checks only. Integration and deterministic evaluation jobs are added with those implementations; do not represent empty suites or configured workflows as passing remote CI.
+
+## ADR-006 — Frontend runtime and test scope
+
+Pin Node 26.10.0 and npm 11.19.1 to the runtime available for actual local validation; use the same versions in CI. Lock React/Vite/TypeScript and Vitest dependencies with npm. jsdom component tests check accessible page identity and honest empty state; a real browser workflow belongs to the later dashboard phase. The foundation has no network API calls and no browser secrets.

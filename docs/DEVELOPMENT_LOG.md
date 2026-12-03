@@ -23,3 +23,13 @@ Validation: 2026-12-03T00:47:14.968858+00:00 → 2026-12-03T00:48:08.511253+00:0
 Breaks: none recorded. Post-validation logging/commit overhead: untracked.
 
 Requirements: NFR-01/04/05. Installed repository-local uv 0.13.12 and Python 3.12.16; added locked tooling, typed src namespaces, smoke and import-boundary tests. Validation interval includes validation-harness authoring and archive inspection. Results: 14 pytest tests passed, Ruff/mypy passed, locked offline sync and build passed, isolated wheel smoke passed. Coverage 100% of one executable package statement. Setup DNS failures remediated by approved network access; yanked Hatchling replaced; Ruff preparation findings fixed. Detailed commands and results: README.md and VALIDATION_RESULTS.md. Commit subject: build: establish locked Python 3.12 package foundation.
+
+Previous increment commit: `ef2981c`.
+
+## Increment 03 — React TypeScript Vite foundation
+
+Implementation: 2026-12-03T00:48:45.301972+00:00 → 2026-12-03T00:49:21.509831+00:00 (36.208 seconds).
+Validation: 2026-12-03T00:49:21.509831+00:00 → 2026-12-03T00:49:40.152893+00:00 (18.643 seconds).
+Breaks: none recorded. Post-validation logging/commit overhead: untracked.
+
+Requirements: NFR-01/05; preparation for FR-07/08 only. Added minimal page, strict TypeScript, Vitest/jsdom component smoke tests, exact npm dependencies and lockfile, pinned Node/npm and setup instructions. Validation: clean offline npm ci, two component tests, TypeScript and production build passed; 14 Python regression tests and requirements check passed. Initial npm DNS failure resolved with approved network access; optional fsevents script warning remains informational. Commit subject: build: add minimal React TypeScript Vite foundation.

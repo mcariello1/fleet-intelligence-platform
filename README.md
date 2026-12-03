@@ -33,3 +33,16 @@ The build backend is also locked in the development group so `--no-build-isolati
 The architecture import guard checks static imports, including relative imports. It is not a security sandbox and cannot prove dynamic import or runtime data isolation.
 
 After building, run `uv run --locked python scripts/smoke_wheel.py` to verify wheel installation outside the repository.
+
+## Frontend setup
+
+Use Node 26.10.0 (`.node-version`) and npm 11.19.1, matching the locally validated runtime. From the repository root:
+
+```sh
+npm ci --prefix frontend
+npm test --prefix frontend
+npm run build --prefix frontend
+npm run dev --prefix frontend
+```
+
+The development server binds to localhost. The page shows only a synthetic-data foundation message; it has no API calls or fleet data. Dependencies are exact and recorded in `frontend/package-lock.json`. Do not place credentials in any `VITE_*` variable: those variables are exposed to the browser. Component tests run in jsdom; they are not browser end-to-end tests.

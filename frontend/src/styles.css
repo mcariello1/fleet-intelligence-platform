@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  color: #172b3a;
+  background: #f5f7fa;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+main { max-width: 48rem; margin: 12vh auto; padding: 2rem; }
+h1 { line-height: 1.2; }
+.eyebrow { color: #435b70; }
