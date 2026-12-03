@@ -16,11 +16,11 @@ Every inherited and amended requirement has a local backlog issue and planned va
 | FR-10 | FFI-013 | CI failure gate, unit/integration/evaluation jobs | Planned |
 | FR-11 | FFI-015 | Narrative evidence audit (P1) | Planned |
 | FR-12 | FFI-015 | Exposure/uncertainty regression fixtures (P1) | Planned |
-| NFR-01 | FFI-001 | Locked clean install, wheel import; seeded runs later | Planned |
+| NFR-01 | FFI-001 | Locked clean install, wheel import; seeded runs later | Foundation implemented; remaining domain checks planned |
 | NFR-02 | FFI-008 | Metric-to-source evidence links | Planned |
 | NFR-03 | FFI-002 | UTC, unit, ID and missingness contracts | Planned |
-| NFR-04 | FFI-001 | Secret handling; later payload/data audit | Planned |
-| NFR-05 | FFI-001 | Lint/types/tests/build and architecture import boundary | Planned |
+| NFR-04 | FFI-001 | Secret handling; later payload/data audit | Foundation implemented; remaining domain checks planned |
+| NFR-05 | FFI-001 | Lint/types/tests/build and architecture import boundary | Foundation implemented; remaining domain checks planned |
 | NFR-06 | FFI-014 | Documented hardware, deterministic 100k-event timing | Planned |
 | LLM-001 | FFI-009 | Mock plus two live adapter contracts | Planned |
 | LLM-002 | FFI-009 | Invalid reports/evidence and abstention fixtures | Planned |
@@ -32,3 +32,5 @@ Every inherited and amended requirement has a local backlog issue and planned va
 | EVAL-005 | FFI-013 | Frozen benchmark, failed-PR gate and actual CI evidence | Planned |
 | EVAL-006 | FFI-012 | Comparison UI success/empty/error checks | Planned |
 | EVAL-007 | FFI-010 | Credential-free mocks and separately budgeted live runs | Planned |
+
+Sprint 01 increment 02 evidence: `tests/test_package.py` (7 cases), `tests/test_boundaries.py` (7 cases), `scripts/check_requirements.py`, `scripts/check_boundaries.py`, `scripts/smoke_wheel.py`; locked sync, Ruff, mypy and build passed locally. NFR-04 uses ignore rules; comprehensive secret audit remains in increment 04.

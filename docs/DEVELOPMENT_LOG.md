@@ -13,3 +13,13 @@ Validation: 2026-12-03T00:44:52.399282+00:00 → 2026-12-03T00:44:52.480060+00:0
 Breaks: none recorded. Post-validation logging/commit overhead: untracked.
 
 Requirements: NFR-01/04/05; all IDs mapped to local issues. Created v1.1, architecture decisions, roadmap, traceability and secret exclusions. Validation: check_requirements.py passed (baseline SHA-256 unchanged, 28 mapped requirements, 10 amendments); git diff --check passed. No validation failures. No business features implemented. Commit subject: docs: establish approved requirements and sprint foundation.
+
+Previous increment commit: `4eecd50`. Git index writes initially denied by sandbox; approved retry succeeded. This permission/commit overhead is untracked.
+
+## Increment 02 — Locked Python environment and package scaffolding
+
+Implementation: 2026-12-03T00:45:07.678047+00:00 → 2026-12-03T00:47:14.968858+00:00 (127.291 seconds).
+Validation: 2026-12-03T00:47:14.968858+00:00 → 2026-12-03T00:48:08.511253+00:00 (53.542 seconds).
+Breaks: none recorded. Post-validation logging/commit overhead: untracked.
+
+Requirements: NFR-01/04/05. Installed repository-local uv 0.13.12 and Python 3.12.16; added locked tooling, typed src namespaces, smoke and import-boundary tests. Validation interval includes validation-harness authoring and archive inspection. Results: 14 pytest tests passed, Ruff/mypy passed, locked offline sync and build passed, isolated wheel smoke passed. Coverage 100% of one executable package statement. Setup DNS failures remediated by approved network access; yanked Hatchling replaced; Ruff preparation findings fixed. Detailed commands and results: README.md and VALIDATION_RESULTS.md. Commit subject: build: establish locked Python 3.12 package foundation.
