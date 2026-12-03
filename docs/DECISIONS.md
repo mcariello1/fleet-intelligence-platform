@@ -23,3 +23,7 @@ Use minimal React/TypeScript/Vite, an automated rendered-component smoke test, a
 ## ADR-006 — Frontend runtime and test scope
 
 Pin Node 26.10.0 and npm 11.19.1 to the runtime available for actual local validation; use the same versions in CI. Lock React/Vite/TypeScript and Vitest dependencies with npm. jsdom component tests check accessible page identity and honest empty state; a real browser workflow belongs to the later dashboard phase. The foundation has no network API calls and no browser secrets.
+
+## ADR-007 — CI and secret checks
+
+Use separate Python, frontend and repository-check jobs on Ubuntu 24.04; pin actions to upstream release commit IDs and uv/Node/npm to locally tested versions. Download actionlint and Gitleaks with explicit SHA-256 verification. Disable credential persistence in checkout and grant contents-read only. No deployment, API calls or live provider credentials are configured. Local workflow lint and local test execution cannot establish remote CI success or branch protection.

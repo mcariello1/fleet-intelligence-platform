@@ -17,3 +17,17 @@ Observed setup failures: sandbox DNS blocked pip/uv downloads; approved network 
 Node 26.10.0, npm 11.19.1. `npm ci --prefix frontend --offline --cache "$PWD/.cache/npm"`: PASS. `npm test --prefix frontend`: 2 passed, zero failed (Vitest reported 370ms). `npm run build --prefix frontend`: TypeScript and Vite passed (Vite reported 296ms). Python regression: 14 passed in 0.04s; requirements check and diff whitespace check passed. npm install audit reported zero vulnerabilities at installation time; this is not a guarantee against undiscovered vulnerabilities.
 
 Setup failure: sandbox npm DNS ENOTFOUND; approved network retry succeeded. npm warned about unapproved optional fsevents install script; no script approval was granted, and tests/build passed without it. Frontend coverage and real-browser E2E were not measured/run.
+
+## Increment 04
+
+- `bash scripts/validate.sh` with offline uv/npm caches: PASS locally and in a separate local Git clone with the uncommitted candidate files overlaid. The clone created a new `.venv` and new `node_modules`; it reused download caches, not installed environments. This is not a remote clone or hosted CI run.
+- Clean candidate Python suite: 14 passed in 0.04s; Ruff check/format and strict mypy (12 source files) passed. Package coverage remains 100% of one executable statement.
+- Clean candidate frontend: 2 passed (Vitest 385ms); TypeScript passed; Vite production build passed (292ms).
+- Source/wheel build and isolated wheel installation/import passed.
+- actionlint 1.7.12: initially FAILED with six invalid action references (repository names omitted); corrected to owner/repo@commit and rerun PASSED.
+- Gitleaks 8.30.1: existing three-commit history and candidate source directory scans PASSED, zero detected leaks, output redacted. Ignore-rule checks passed for local credentials, private key paths, environments and node_modules; `.env.example` remains trackable.
+- Local negative probe: an intentionally failing pytest test in the disposable checkout failed once in 0.01s and returned exit code 1 as expected; the probe file was removed. This does not demonstrate branch protection or a failed GitHub PR.
+- Setup lookup failure: an assumed action major tag returned HTTP 404. Remediation: query published release tags, resolve commit IDs, and pin those IDs. Validation binaries were checked against published SHA-256 manifests. Linux binaries have not been executed locally.
+- Remote GitHub Actions: NOT RUN (no remote). Required checks/branch protection: NOT CONFIGURED. Live provider tests: NOT RUN. Mock provider tests: NOT IMPLEMENTED; generic package smoke tests are not provider validation.
+
+No unresolved local validation failure remains. No domain evaluation, telemetry performance measurement, frontend coverage or real-browser end-to-end test has run.

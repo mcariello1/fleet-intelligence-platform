@@ -46,3 +46,20 @@ npm run dev --prefix frontend
 ```
 
 The development server binds to localhost. The page shows only a synthetic-data foundation message; it has no API calls or fleet data. Dependencies are exact and recorded in `frontend/package-lock.json`. Do not place credentials in any `VITE_*` variable: those variables are exposed to the browser. Component tests run in jsdom; they are not browser end-to-end tests.
+
+## Full local validation and CI
+
+With uv on PATH and the Python environment variables above set, run `bash scripts/validate.sh`. This stops at the first failed command. For cached offline verification, set `UV_OFFLINE=1`, `npm_config_offline=true`, and `npm_config_cache="$PWD/.cache/npm"`.
+
+GitHub Actions is configured for push, pull request and manual runs with Python, frontend, and workflow/secret-check jobs. Actions are pinned to verified upstream commit IDs; validation-tool downloads use pinned SHA-256 checksums. The workflow uses read-only repository permissions and requires no provider keys. CI configuration is not evidence of a successful hosted run. No remote is configured yet; required checks and a deliberately failing PR remain phase-13 gates.
+
+Additional local checks (tools installed separately):
+
+```sh
+actionlint -shellcheck="" -pyflakes=""
+gitleaks git --redact --no-banner .
+```
+
+Tool versions and macOS download checksums are in `config/validation-tools.json`; Linux CI download checksums are in the workflow. actionlint validates workflow structure/expressions; optional shellcheck/pyflakes integrations are disabled consistently locally and in CI. Gitleaks reports are redacted. No secrets were added to configuration files.
+
+Official tooling references: [uv GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/), [Vite setup](https://vite.dev/guide/), [actionlint](https://github.com/rhysd/actionlint), [Gitleaks](https://github.com/gitleaks/gitleaks).

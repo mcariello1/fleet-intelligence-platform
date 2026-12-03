@@ -33,3 +33,13 @@ Validation: 2026-12-03T00:49:21.509831+00:00 → 2026-12-03T00:49:40.152893+00:0
 Breaks: none recorded. Post-validation logging/commit overhead: untracked.
 
 Requirements: NFR-01/05; preparation for FR-07/08 only. Added minimal page, strict TypeScript, Vitest/jsdom component smoke tests, exact npm dependencies and lockfile, pinned Node/npm and setup instructions. Validation: clean offline npm ci, two component tests, TypeScript and production build passed; 14 Python regression tests and requirements check passed. Initial npm DNS failure resolved with approved network access; optional fsevents script warning remains informational. Commit subject: build: add minimal React TypeScript Vite foundation.
+
+Previous increment commit: `ddd7107`. Measured wall-clock intervals include approval/network/tool waits and validation preparation; they must not be described as human active coding hours. Waiting and active subintervals were not separately measured.
+
+## Increment 04 — CI configuration and clean setup validation
+
+Implementation: 2026-12-03T00:53:58.038072+00:00 → 2026-12-03T01:10:52.974876+00:00 (1014.937 seconds).
+Validation: 2026-12-03T01:10:52.974876+00:00 → 2026-12-03T01:12:20.541907+00:00 (87.567 seconds).
+Breaks: none recorded. Post-validation logging/commit overhead: untracked.
+
+Requirements: FR-10 foundation, NFR-01/04/05. Added pinned GitHub Actions Python/frontend/repository jobs, checksum-verified actionlint/Gitleaks, fail-fast local validation script, tooling metadata and setup documentation. Validation: full local and clean-clone candidate checks passed (14 Python, 2 frontend tests), lint/types/build/wheel checks passed, actionlint passed after six malformed action references were corrected, Gitleaks history and candidate source scans detected zero leaks. One intentional negative pytest probe failed as expected and was removed. HTTP 404 action lookup resolved through published releases. No remote exists, so remote CI/branch protection remain unverified. Commit subject: ci: configure validated foundation checks and secret scanning.

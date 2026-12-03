@@ -13,7 +13,7 @@ Every inherited and amended requirement has a local backlog issue and planned va
 | FR-07 | FFI-012 | Filter/rate denominator API and UI checks | Planned |
 | FR-08 | FFI-012 | Timeline and evidence drill-down browser checks | Planned |
 | FR-09 | FFI-011 | Hand-scored and frozen held-out metrics | Planned |
-| FR-10 | FFI-013 | CI failure gate, unit/integration/evaluation jobs | Planned |
+| FR-10 | FFI-013 | CI failure gate, unit/integration/evaluation jobs | CI foundation configured and locally validated; hosted CI and full release gate pending |
 | FR-11 | FFI-015 | Narrative evidence audit (P1) | Planned |
 | FR-12 | FFI-015 | Exposure/uncertainty regression fixtures (P1) | Planned |
 | NFR-01 | FFI-001 | Locked clean install, wheel import; seeded runs later | Foundation implemented; remaining domain checks planned |
@@ -36,3 +36,5 @@ Every inherited and amended requirement has a local backlog issue and planned va
 Sprint 01 increment 02 evidence: `tests/test_package.py` (7 cases), `tests/test_boundaries.py` (7 cases), `scripts/check_requirements.py`, `scripts/check_boundaries.py`, `scripts/smoke_wheel.py`; locked sync, Ruff, mypy and build passed locally. NFR-04 uses ignore rules; comprehensive secret audit remains in increment 04.
 
 Sprint 01 increment 03 evidence (NFR-01/05, preparation only for FR-07/08): `frontend/src/App.test.tsx` has two passing rendered-component checks; locked offline npm ci, strict TypeScript and Vite production build passed. No dashboard functionality implemented.
+
+Sprint 01 increment 04 evidence: `.github/workflows/ci.yml`, `scripts/validate.sh`, actionlint, Gitleaks history/candidate scans, clean local clone with candidate overlay and intentional failure probe. These support FR-10 and NFR-01/04/05 only at foundation level. EVAL-005/007 remain planned; no provider validation occurred.
