@@ -1,6 +1,6 @@
 # Validation results
 
-Sprint 01 results will be appended from actual command executions. No remote CI, live providers, domain evaluation or performance benchmark has run.
+Sprint 01 results will be appended from actual command executions. Historical Sprint 01 records below predate publication. Hosted foundation CI subsequently passed; live providers, domain evaluation and full-pipeline performance remain pending.
 
 ## Increment 01
 
@@ -31,3 +31,9 @@ Setup failure: sandbox npm DNS ENOTFOUND; approved network retry succeeded. npm 
 - Remote GitHub Actions: NOT RUN (no remote). Required checks/branch protection: NOT CONFIGURED. Live provider tests: NOT RUN. Mock provider tests: NOT IMPLEMENTED; generic package smoke tests are not provider validation.
 
 No unresolved local validation failure remains. No domain evaluation, telemetry performance measurement, frontend coverage or real-browser end-to-end test has run.
+
+## Publication verification and Sprint 02 milestone 01
+
+Foundation hosted runs at 265cf0d passed: https://github.com/mcariello1/fleet-intelligence-platform/actions/runs/47033311585 (main), https://github.com/mcariello1/fleet-intelligence-platform/actions/runs/47033478338 (feature branch). Branch protection is not demonstrated.
+
+Contract milestone: 38 Python tests passed (24 new), strict mypy passed, Ruff lint/format passed. Statement/branch combined coverage 91% across 123 executable statements, no persistence claims yet. Initial strict datetime parsing tests exposed a validator/JSON-mode mismatch; explicit ISO parsing fixed it and all tests were rerun. Dependency download needed network approval; Pydantic 2.14.4 and psycopg/binary 3.3.9 are locked. No live provider credentials used.

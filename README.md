@@ -51,7 +51,7 @@ The development server binds to localhost. The page shows only a synthetic-data 
 
 With uv on PATH and the Python environment variables above set, run `bash scripts/validate.sh`. This stops at the first failed command. For cached offline verification, set `UV_OFFLINE=1`, `npm_config_offline=true`, and `npm_config_cache="$PWD/.cache/npm"`.
 
-GitHub Actions is configured for push, pull request and manual runs with Python, frontend, and workflow/secret-check jobs. Actions are pinned to verified upstream commit IDs; validation-tool downloads use pinned SHA-256 checksums. The workflow uses read-only repository permissions and requires no provider keys. CI configuration is not evidence of a successful hosted run. No remote is configured yet; required checks and a deliberately failing PR remain phase-13 gates.
+GitHub Actions is configured for push, pull request and manual runs with Python, frontend, and workflow/secret-check jobs. Actions are pinned to verified upstream commit IDs; validation-tool downloads use pinned SHA-256 checksums. The workflow uses read-only repository permissions and requires no provider keys. CI configuration is not evidence of a successful hosted run. The repository is published on GitHub; foundation CI passed on main and the Sprint 02 branch at 265cf0d. Required checks and a deliberately failing PR remain phase-13 gates.
 
 Additional local checks (tools installed separately):
 

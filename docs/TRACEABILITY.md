@@ -38,3 +38,7 @@ Sprint 01 increment 02 evidence: `tests/test_package.py` (7 cases), `tests/test_
 Sprint 01 increment 03 evidence (NFR-01/05, preparation only for FR-07/08): `frontend/src/App.test.tsx` has two passing rendered-component checks; locked offline npm ci, strict TypeScript and Vite production build passed. No dashboard functionality implemented.
 
 Sprint 01 increment 04 evidence: `.github/workflows/ci.yml`, `scripts/validate.sh`, actionlint, Gitleaks history/candidate scans, clean local clone with candidate overlay and intentional failure probe. These support FR-10 and NFR-01/04/05 only at foundation level. EVAL-005/007 remain planned; no provider validation occurred.
+
+## Sprint 02 milestone 01 — contracts
+
+FFI-002 / NFR-03: `contracts/events.py`, `ingestion/normalization.py`, exported event/mission schemas and `tests/test_contracts.py` implement strict identities, UTC, units, missingness and optional metadata/exposure. FR-01/02/04 receive contracts only, not implementation. FR-03 persistence and EVAL-001 access isolation remain pending milestone 02. Existing hosted foundation CI is now verified at 265cf0d (see validation record); earlier no-remote statements are historical.

@@ -21,3 +21,7 @@ Sprint 01 is execution-plan phase 01. Local issue IDs below serve as the issue b
 | FFI-015 | stretch | Weekly narrative and advanced regressions | FR-11/12 |
 
 Next sprint: phase 02 contracts, units/UTC/missingness, database migrations and actual truth-store access isolation. Final POC acceptance remains blocked until both live providers have been evaluated.
+
+## Approved Sprint 02 revision — 2026-12-02
+
+FFI-002 and FFI-005 are consolidated into Sprint 02. Rationale: establish and test ingestion contracts/storage before building the simulator. Hand-authored synthetic fixtures satisfy ingestion development dependencies; end-to-end generator/injection integration stays with subsequent phases. FFI-003/004, FFI-006 onward remain unimplemented. No live telemetry providers are added; phases 09–10 retain two live LLM providers. Downstream executable schemas move to their consuming phases. Original phase estimates are superseded by the approved Sprint 02 estimate of 18–26 engineering hours plus contingency.

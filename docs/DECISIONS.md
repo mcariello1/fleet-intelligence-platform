@@ -27,3 +27,15 @@ Pin Node 26.10.0 and npm 11.19.1 to the runtime available for actual local valid
 ## ADR-007 — CI and secret checks
 
 Use separate Python, frontend and repository-check jobs on Ubuntu 24.04; pin actions to upstream release commit IDs and uv/Node/npm to locally tested versions. Download actionlint and Gitleaks with explicit SHA-256 verification. Disable credential persistence in checkout and grant contents-read only. No deployment, API calls or live provider credentials are configured. Local workflow lint and local test execution cannot establish remote CI success or branch protection.
+
+## ADR-008 — Sprint 02 consolidation (approved 2026-12-02)
+
+Combine phase 02 architecture/contracts/isolation and phase 05 ingestion. Synthetic hand-authored fixtures replace the not-yet-built generator dependency for this increment; generator integration remains a later gate. No external telemetry providers are required. The two live LLM providers remain mandatory in phases 09–10. Executable incident/feature/cluster/investigation contracts are deferred to consuming phases.
+
+## ADR-009 — Contracts, metadata and persistence (approved 2026-12-02)
+
+Use closed, strict Pydantic contracts and versioned SQL migrations with PostgreSQL, separate telemetry/truth databases and restricted login roles. No ORM or broker. Stable UUID robot (vehicle), mission, event and optional correlation IDs must not carry labels. Metadata is explicitly optional, with no arbitrary metadata bag. Mission exposure snapshots record autonomous seconds/meters and stated completeness, not inferred totals. Event time and receipt time are separate. No simulation or downstream analysis is introduced.
+
+Contract v1 accepts four initial observable signal types and explicit unit conversions. Additions require reviewed schema/normalizer versions and contract tests; unknown versions fail closed. A normalized event's canonical hash excludes ingestion time and raw formatting. Identity conflict policy is immutable first accepted content, with later conflicting content quarantined. Adapter files and source labels are not evidence identifiers.
+
+References: Pydantic validators https://docs.pydantic.dev/latest/concepts/validators/ ; PostgreSQL 18 privileges https://www.postgresql.org/docs/18/ddl-priv.html .
