@@ -1,0 +1,34 @@
+# Requirements traceability
+
+Every inherited and amended requirement has a local backlog issue and planned validation. Foundation evidence does not complete domain requirements.
+
+| Requirement | Issue | Planned validation | Status |
+|---|---|---|---|
+| FR-01 | FFI-003 | Seed/config canonical hash, healthy missions | Planned |
+| FR-02 | FFI-004 | Paired fault symptoms and label leakage | Planned |
+| FR-03 | FFI-005 | Malformed/duplicate/out-of-order transactional ingestion | Planned |
+| FR-04 | FFI-006 | Incident boundary and source linkage fixtures | Planned |
+| FR-05 | FFI-007 | Feature fixtures, held-out ARI and noise coverage | Planned |
+| FR-06 | FFI-008 | Evidence ranking, alternatives and unknown cases | Planned |
+| FR-07 | FFI-012 | Filter/rate denominator API and UI checks | Planned |
+| FR-08 | FFI-012 | Timeline and evidence drill-down browser checks | Planned |
+| FR-09 | FFI-011 | Hand-scored and frozen held-out metrics | Planned |
+| FR-10 | FFI-013 | CI failure gate, unit/integration/evaluation jobs | Planned |
+| FR-11 | FFI-015 | Narrative evidence audit (P1) | Planned |
+| FR-12 | FFI-015 | Exposure/uncertainty regression fixtures (P1) | Planned |
+| NFR-01 | FFI-001 | Locked clean install, wheel import; seeded runs later | Planned |
+| NFR-02 | FFI-008 | Metric-to-source evidence links | Planned |
+| NFR-03 | FFI-002 | UTC, unit, ID and missingness contracts | Planned |
+| NFR-04 | FFI-001 | Secret handling; later payload/data audit | Planned |
+| NFR-05 | FFI-001 | Lint/types/tests/build and architecture import boundary | Planned |
+| NFR-06 | FFI-014 | Documented hardware, deterministic 100k-event timing | Planned |
+| LLM-001 | FFI-009 | Mock plus two live adapter contracts | Planned |
+| LLM-002 | FFI-009 | Invalid reports/evidence and abstention fixtures | Planned |
+| LLM-003 | FFI-009 | Timeout, retry, injection and budget tests | Planned |
+| EVAL-001 | FFI-011 | ≥100 healthy cases, seed/hash and truth access isolation | Planned |
+| EVAL-002 | FFI-010 | Two live providers, matched input hashes | Planned |
+| EVAL-003 | FFI-010 | Run persistence/resume and failure denominators | Planned |
+| EVAL-004 | FFI-011 | Hand-scored metrics and entailment audit | Planned |
+| EVAL-005 | FFI-013 | Frozen benchmark, failed-PR gate and actual CI evidence | Planned |
+| EVAL-006 | FFI-012 | Comparison UI success/empty/error checks | Planned |
+| EVAL-007 | FFI-010 | Credential-free mocks and separately budgeted live runs | Planned |
