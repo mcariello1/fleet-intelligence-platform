@@ -46,3 +46,7 @@ FFI-002 / NFR-03: `contracts/events.py`, `ingestion/normalization.py`, exported 
 ## Sprint 02 milestone 02 — persistence and isolation
 
 FR-03 / FFI-005: PostgreSQL raw capture, normalized persistence, transactional outcomes/checkpoints, replay, conflicts and concurrent duplicates implemented; source orchestration/retry integration follows. NFR-02/03: batch checksum, raw ordinal foreign key, normalized hash and separate timestamps tested. EVAL-001 storage gate: real TCP/password negative CONNECT tests deny truth access to ingest/intelligence; restricted reads, role escalation and writes denied to intelligence. Full held-out/payload isolation remains later-phase work. NFR-04/05: least-privilege roles, checksummed SQL migrations and secret-free fixtures.
+
+## Sprint 02 milestone 03 — source orchestration and operations
+
+FR-03: synthetic JSONL source, bounded batches, fingerprinted cursors, resumable CLI and independent replay streams implemented. NFR-01/02/03/04/05: deterministic replay, sanitized logs, explicit outcomes, generated private configuration and optional local PostgreSQL Compose service. EVAL-001: inference environment allowlist tested in a real child process; no truth credentials inherited. EVAL-007: default unit/contract validation uses no database/provider credentials or network; integration explicitly uses ephemeral local database roles. Actual live LLM requirements remain unchanged and deferred.

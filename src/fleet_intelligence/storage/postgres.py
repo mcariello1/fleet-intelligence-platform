@@ -5,6 +5,7 @@ from collections.abc import Callable
 from uuid import UUID
 
 import psycopg
+from psycopg.conninfo import make_conninfo
 from psycopg.types.json import Jsonb
 
 from fleet_intelligence.contracts.ingestion import Batch, Outcome
@@ -17,7 +18,9 @@ class CheckpointConflict(ValueError):
 
 class PostgresStore:
     def __init__(self, dsn: str, *, before_commit: Callable[[], None] | None = None) -> None:
-        self._dsn = dsn
+        self._dsn = make_conninfo(
+            dsn, connect_timeout=5, options="-c statement_timeout=10000 -c lock_timeout=5000"
+        )
         self._before_commit = before_commit
 
     def checkpoint(self, source_id: UUID, stream_id: UUID) -> str | None:

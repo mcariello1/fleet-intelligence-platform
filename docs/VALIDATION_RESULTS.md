@@ -41,3 +41,7 @@ Contract milestone: 38 Python tests passed (24 new), strict mypy passed, Ruff li
 ## Sprint 02 milestone 02
 
 PostgreSQL 18.6 dedicated local instance, separate generated role passwords with SCRAM TCP authentication. `pytest --integration`: 53 passed (15 new integration tests), including concurrent duplicate attempts, replay/conflict, rollback with durable raw retention, checkpoint recovery, lineage, migration repeat/drift and denied database/role/table operations. All expected permission denials occurred; wrong-password authentication also failed as expected. Combined statement/branch coverage: 80% overall including administrative bootstrap (run before pytest); transactional storage 97%. Ruff and strict mypy pass. Initial initdb/shared-memory and socket access were blocked by sandbox; approved executions succeeded. No existing database was altered.
+
+## Sprint 02 milestone 03
+
+`pytest --integration`: 78 passed, zero skips, including JSONL resume/replay, CLI ingestion, adversarial extra truth-field rejection, environment isolation, bounded transient-source retries, permanent authentication failure, byte/record limits and structured logging. Default suite: 60 passed, 18 database tests explicitly skipped. Combined branch/statement coverage 89% across 503 executable statements; ingestion config 100%, source adapter 95%, orchestration 92%, persistence 97%. Administrative provisioning runs outside coverage and is reported separately. Ruff, format and strict mypy pass. No live external provider called.

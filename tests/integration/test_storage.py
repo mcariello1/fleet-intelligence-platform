@@ -189,3 +189,48 @@ def test_migrations_repeat_and_detect_drift(access: DatabaseAccess) -> None:
     finally:
         with psycopg.connect(access.admin_telemetry) as conn:
             conn.execute("UPDATE migrations.versions SET checksum=%s", (checksum[0],))
+
+
+def test_jsonl_service_resume_and_historical_replay(access: DatabaseAccess) -> None:
+    from fleet_intelligence.ingestion.service import IngestionService
+    from fleet_intelligence.ingestion.sources import JsonlSource
+
+    store = PostgresStore(access.ingest)
+    source_id, stream_id = uuid4(), uuid4()
+    path = Path(__file__).parents[1] / "fixtures/events.jsonl"
+    with JsonlSource(path, source_id, stream_id, batch_size=1) as source:
+        result = IngestionService(store).run(source)
+        assert result.accepted == 2 and result.batches == 2
+    with JsonlSource(path, source_id, stream_id) as source:
+        assert IngestionService(store).run(source).records == 0
+    with JsonlSource(path, source_id, uuid4()) as source:
+        result = IngestionService(store).run(source)
+        assert result.accepted == 0 and result.duplicate == 2
+
+
+def test_truth_field_rejected_and_hidden_from_reader(access: DatabaseAccess) -> None:
+    # Deliberately adversarial payload exists only in the security test, not ordinary fixtures.
+    payload = json.loads(PAYLOAD)
+    payload["scenario_id"] = str(uuid4())
+    item = batch((json.dumps(payload).encode(),))
+    store = PostgresStore(access.ingest)
+    store.capture(item)
+    assert store.process(item).rejected == 1
+    with psycopg.connect(access.intelligence) as conn:
+        assert conn.execute(
+            "SELECT count(*) FROM telemetry.events WHERE source_id=%s", (item.source_id,)
+        ).fetchone() == (0,)
+
+
+def test_cli_success(
+    access: DatabaseAccess, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from fleet_intelligence.backend.ingest_cli import main
+
+    monkeypatch.setenv("FLEET_INGEST_DSN", access.ingest)
+    path = Path(__file__).parents[1] / "fixtures/events.jsonl"
+    monkeypatch.setattr(
+        "sys.argv", ["ingest", str(path), "--source-id", str(uuid4()), "--stream-id", str(uuid4())]
+    )
+    assert main() == 0
+    assert json.loads(capsys.readouterr().out)["accepted"] == 2

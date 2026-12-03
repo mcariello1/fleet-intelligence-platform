@@ -51,3 +51,7 @@ Started 2026-12-03T04:17:02Z; agent wall-clock work includes tools/waits, not hu
 ## Sprint 02 milestone 02 — PostgreSQL persistence and isolation
 
 Following contract commit 1e8920b, implemented migrations, dedicated provisioning, durable raw capture and atomic processing. Added 15 real PostgreSQL integration cases; all 53 tests passed. Agent wall-clock includes approved PostgreSQL setup and socket waits; human active time is not measured. Requirements: FR-03, NFR-02/03/04/05, EVAL-001 storage gate. ADR-010 records transaction/replay/access choices. No simulated fault engine or analysis introduced. Local credentials generated into ignored mode-0600 file; no secret printed. AI implementation and validation; human review pending.
+
+## Sprint 02 milestone 03 — replay source and operational interface
+
+Following 5a581fc, implemented provider-neutral source protocol, immutable synthetic JSONL adapter, bounded retries/timeouts, explicit run status, JSON logging/counts/latency, CLI and role-specific configuration. Added 25 unit/integration cases; 78 total tests passed with PostgreSQL. Added optional Compose and ingestion-only benchmark command, with measurement reserved for milestone 04. FR-03/NFR-01–05 and EVAL-001/007 groundwork. ADR-011 records limits and operational boundaries. Agent wall-clock includes execution/approval waits; human active hours unavailable. AI authorship; human review pending.
