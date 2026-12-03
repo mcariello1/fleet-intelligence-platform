@@ -39,3 +39,9 @@ Use closed, strict Pydantic contracts and versioned SQL migrations with PostgreS
 Contract v1 accepts four initial observable signal types and explicit unit conversions. Additions require reviewed schema/normalizer versions and contract tests; unknown versions fail closed. A normalized event's canonical hash excludes ingestion time and raw formatting. Identity conflict policy is immutable first accepted content, with later conflicting content quarantined. Adapter files and source labels are not evidence identifiers.
 
 References: Pydantic validators https://docs.pydantic.dev/latest/concepts/validators/ ; PostgreSQL 18 privileges https://www.postgresql.org/docs/18/ddl-priv.html .
+
+## ADR-010 — Transaction, replay and access boundaries (Sprint 02)
+
+Use bounded batches (1,000 records, 64 KiB per record, 16 MiB total). Store raw before processing; atomically commit normalized events, classifications and checkpoint. Classify every record as accepted, duplicate, rejected or identity conflict. Per-source advisory serialization plus unique keys covers concurrent replay. Independent stream UUIDs permit historical replay against the same source identity. Identical committed batch retries return the persisted outcome marked replayed. Changed input at a checkpoint is an error, never silent skipping.
+
+Separate database roles have no inheritance, superuser, role-creation or database-creation rights. Bootstrap runs only against a new dedicated cluster and refuses to reuse existing roles. Runtime credentials are generated independently and stored only in ignored, mode-0600 local files. PostgreSQL administrative users remain trusted operators; this is not protection against a compromised database administrator or shared OS administrator.

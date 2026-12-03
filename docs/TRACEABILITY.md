@@ -42,3 +42,7 @@ Sprint 01 increment 04 evidence: `.github/workflows/ci.yml`, `scripts/validate.s
 ## Sprint 02 milestone 01 — contracts
 
 FFI-002 / NFR-03: `contracts/events.py`, `ingestion/normalization.py`, exported event/mission schemas and `tests/test_contracts.py` implement strict identities, UTC, units, missingness and optional metadata/exposure. FR-01/02/04 receive contracts only, not implementation. FR-03 persistence and EVAL-001 access isolation remain pending milestone 02. Existing hosted foundation CI is now verified at 265cf0d (see validation record); earlier no-remote statements are historical.
+
+## Sprint 02 milestone 02 — persistence and isolation
+
+FR-03 / FFI-005: PostgreSQL raw capture, normalized persistence, transactional outcomes/checkpoints, replay, conflicts and concurrent duplicates implemented; source orchestration/retry integration follows. NFR-02/03: batch checksum, raw ordinal foreign key, normalized hash and separate timestamps tested. EVAL-001 storage gate: real TCP/password negative CONNECT tests deny truth access to ingest/intelligence; restricted reads, role escalation and writes denied to intelligence. Full held-out/payload isolation remains later-phase work. NFR-04/05: least-privilege roles, checksummed SQL migrations and secret-free fixtures.

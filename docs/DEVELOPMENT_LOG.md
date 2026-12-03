@@ -47,3 +47,7 @@ Requirements: FR-10 foundation, NFR-01/04/05. Added pinned GitHub Actions Python
 ## Sprint 02 milestone 01 — observable contracts
 
 Started 2026-12-03T04:17:02Z; agent wall-clock work includes tools/waits, not human active hours. Approved phase consolidation, Pydantic/SQL architecture and synthetic-source scope recorded in ADR-008/009. Implemented closed event/mission contracts, optional configuration/context/exposure, canonical hashing, unit normalization, JSON schemas and 24 contract cases. FR-03/NFR-03 foundation; FR-01/02/04 contracts only. Validation: 38 tests passed, strict types and lint/format passed; datetime parsing failure corrected before commit. AI authored code/tests/docs; human review pending. No breaks measured; exact human active duration unavailable. Previous commit: 265cf0d.
+
+## Sprint 02 milestone 02 — PostgreSQL persistence and isolation
+
+Following contract commit 1e8920b, implemented migrations, dedicated provisioning, durable raw capture and atomic processing. Added 15 real PostgreSQL integration cases; all 53 tests passed. Agent wall-clock includes approved PostgreSQL setup and socket waits; human active time is not measured. Requirements: FR-03, NFR-02/03/04/05, EVAL-001 storage gate. ADR-010 records transaction/replay/access choices. No simulated fault engine or analysis introduced. Local credentials generated into ignored mode-0600 file; no secret printed. AI implementation and validation; human review pending.

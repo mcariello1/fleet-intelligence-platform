@@ -24,6 +24,7 @@ packages = ["src/fleet_intelligence"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["integration: real PostgreSQL transaction and isolation tests"]
 addopts = "--import-mode=importlib --strict-config --strict-markers --cov=fleet_intelligence --cov-report=term-missing --cov-report=xml"
 
 [tool.coverage.run]
