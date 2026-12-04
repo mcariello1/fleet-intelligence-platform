@@ -6,32 +6,32 @@ Every inherited and amended requirement has a local backlog issue and planned va
 |---|---|---|---|
 | FR-01 | FFI-003 | Seed/config canonical hash, healthy missions | Planned |
 | FR-02 | FFI-004 | Paired fault symptoms and label leakage | Planned |
-| FR-03 | FFI-005 | Malformed/duplicate/out-of-order transactional ingestion | Planned |
+| FR-03 | FFI-005 | Malformed/duplicate/out-of-order transactional ingestion | Implemented and validated in Sprint 02 for synthetic ingestion; generator integration later |
 | FR-04 | FFI-006 | Incident boundary and source linkage fixtures | Planned |
 | FR-05 | FFI-007 | Feature fixtures, held-out ARI and noise coverage | Planned |
 | FR-06 | FFI-008 | Evidence ranking, alternatives and unknown cases | Planned |
 | FR-07 | FFI-012 | Filter/rate denominator API and UI checks | Planned |
 | FR-08 | FFI-012 | Timeline and evidence drill-down browser checks | Planned |
 | FR-09 | FFI-011 | Hand-scored and frozen held-out metrics | Planned |
-| FR-10 | FFI-013 | CI failure gate, unit/integration/evaluation jobs | CI foundation configured and locally validated; hosted CI and full release gate pending |
+| FR-10 | FFI-013 | CI failure gate, unit/integration/evaluation jobs | Hosted foundation and ingestion CI pass; full evaluation/release/branch-protection gate deferred |
 | FR-11 | FFI-015 | Narrative evidence audit (P1) | Planned |
 | FR-12 | FFI-015 | Exposure/uncertainty regression fixtures (P1) | Planned |
-| NFR-01 | FFI-001 | Locked clean install, wheel import; seeded runs later | Foundation implemented; remaining domain checks planned |
-| NFR-02 | FFI-008 | Metric-to-source evidence links | Planned |
-| NFR-03 | FFI-002 | UTC, unit, ID and missingness contracts | Planned |
-| NFR-04 | FFI-001 | Secret handling; later payload/data audit | Foundation implemented; remaining domain checks planned |
-| NFR-05 | FFI-001 | Lint/types/tests/build and architecture import boundary | Foundation implemented; remaining domain checks planned |
-| NFR-06 | FFI-014 | Documented hardware, deterministic 100k-event timing | Planned |
+| NFR-01 | FFI-001 | Locked clean install, wheel import; seeded runs later | Locked setup, replay and benchmark reproducibility implemented; seeded evaluation later |
+| NFR-02 | FFI-008 | Metric-to-source evidence links | Raw-to-normalized provenance implemented; downstream evidence links planned |
+| NFR-03 | FFI-002 | UTC, unit, ID and missingness contracts | Implemented: strict v1 contracts, UTC/units/missingness, deduplication and SQL persistence |
+| NFR-04 | FFI-001 | Secret handling; later payload/data audit | Secret scans and database/runtime credential isolation pass; future payload audits remain |
+| NFR-05 | FFI-001 | Lint/types/tests/build and architecture import boundary | Typed ingestion boundaries, decisions and automated tests implemented |
+| NFR-06 | FFI-014 | Documented hardware, deterministic 100k-event timing | 100k ingestion-only benchmark recorded; full deterministic pipeline target unmeasured |
 | LLM-001 | FFI-009 | Mock plus two live adapter contracts | Planned |
 | LLM-002 | FFI-009 | Invalid reports/evidence and abstention fixtures | Planned |
 | LLM-003 | FFI-009 | Timeout, retry, injection and budget tests | Planned |
-| EVAL-001 | FFI-011 | ≥100 healthy cases, seed/hash and truth access isolation | Planned |
+| EVAL-001 | FFI-011 | ≥100 healthy cases, seed/hash and truth access isolation | Storage/credential isolation gate passes; held-out dataset and future inference leakage gates planned |
 | EVAL-002 | FFI-010 | Two live providers, matched input hashes | Planned |
 | EVAL-003 | FFI-010 | Run persistence/resume and failure denominators | Planned |
 | EVAL-004 | FFI-011 | Hand-scored metrics and entailment audit | Planned |
-| EVAL-005 | FFI-013 | Frozen benchmark, failed-PR gate and actual CI evidence | Planned |
+| EVAL-005 | FFI-013 | Frozen benchmark, failed-PR gate and actual CI evidence | Hosted ingestion checks pass; final benchmark, release gates and live comparisons deferred |
 | EVAL-006 | FFI-012 | Comparison UI success/empty/error checks | Planned |
-| EVAL-007 | FFI-010 | Credential-free mocks and separately budgeted live runs | Planned |
+| EVAL-007 | FFI-010 | Credential-free mocks and separately budgeted live runs | Default tests require no provider keys/network; live LLM runner remains planned |
 
 Sprint 01 increment 02 evidence: `tests/test_package.py` (7 cases), `tests/test_boundaries.py` (7 cases), `scripts/check_requirements.py`, `scripts/check_boundaries.py`, `scripts/smoke_wheel.py`; locked sync, Ruff, mypy and build passed locally. NFR-04 uses ignore rules; comprehensive secret audit remains in increment 04.
 

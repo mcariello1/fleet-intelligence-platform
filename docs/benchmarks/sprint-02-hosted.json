@@ -1,0 +1,29 @@
+{
+  "scope": "ingestion_only",
+  "events": 10000,
+  "batch_size": 1000,
+  "dataset_sha256": "234fc020fab023137b27c75a001408cb2d5776a2dc6060a01f3a513b33787bbe",
+  "elapsed_seconds": 5.338251882000002,
+  "events_per_second": 1873.272415960532,
+  "batch_p50_seconds": 0.5265143609999967,
+  "batch_p95_seconds": 0.5571693280000005,
+  "replay_seconds": 5.187110763,
+  "replay_duplicates": 10000,
+  "hardware": {
+    "cpu": "x86_64",
+    "logical_cpus": 4,
+    "memory": "MemTotal:       16367500 kB",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16"
+  },
+  "database": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "commit": "b45aa7a893e984383dac76455a9a005b31b5e692",
+  "tracked_worktree_dirty": false,
+  "limitations": [
+    "Replicated fixture, not representative fleet diversity",
+    "One local source, serial bounded batches; warm OS/database caches",
+    "Excludes fixture generation and database/environment setup",
+    "Includes file fingerprint, validation, raw capture and commits",
+    "Does not measure NFR-06 end-to-end pipeline or external provider latency"
+  ]
+}
