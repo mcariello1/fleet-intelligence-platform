@@ -1,6 +1,7 @@
 """Bounded immutable batches and source-neutral outcomes."""
 
 import hashlib
+import re
 from dataclasses import dataclass
 from uuid import UUID, uuid5
 
@@ -28,7 +29,7 @@ class Batch:
             raise ValueError("invalid_cursor")
         if self.start == self.end:
             raise ValueError("cursor_did_not_advance")
-        if self.adapter_version != "synthetic-jsonl/1.0":
+        if not re.fullmatch(r"[a-z][a-z0-9-]{0,63}/[0-9]+\.[0-9]+", self.adapter_version):
             raise ValueError("unsupported_adapter_version")
 
     @property

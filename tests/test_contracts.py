@@ -106,3 +106,36 @@ def test_schema_is_closed_and_versioned() -> None:
     schema = Event.model_json_schema()
     assert schema["additionalProperties"] is False
     assert schema["properties"]["schema_version"]["const"] == "1.0"
+
+
+@pytest.mark.parametrize("payload", [b"[]", b'{"unit":"m"}', b"\xff"])
+def test_non_event_input(payload: bytes) -> None:
+    with pytest.raises(ValueError):
+        normalize(payload)
+
+
+def test_coordinate_ranges_and_camera_bounds() -> None:
+    data = record() | {"context": {"latitude": 91.0, "longitude": 0.0}}
+    with pytest.raises(ValueError):
+        normalize(json.dumps(data).encode())
+    data = record() | {"signal_name": "camera_quality", "unit": "ratio", "signal_value": 1.1}
+    with pytest.raises(ValueError):
+        normalize(json.dumps(data).encode())
+
+
+def test_mission_reversed_time() -> None:
+    data = {
+        "mission_id": record()["mission_id"],
+        "robot_id": record()["robot_id"],
+        "started_at": "2026-12-02T12:00:00Z",
+        "ended_at": "2026-12-01T12:00:00Z",
+    }
+    with pytest.raises(ValueError):
+        Mission.model_validate_json(json.dumps(data))
+
+
+def test_control_characters_rejected_before_database_write() -> None:
+    for field in ("city", "software_version"):
+        data = record() | {field: "value\x00suffix"}
+        with pytest.raises(ValueError):
+            normalize(json.dumps(data).encode())

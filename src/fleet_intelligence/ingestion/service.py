@@ -66,7 +66,7 @@ class IngestionService:
             except (SourceUnavailable, psycopg.OperationalError) as error:
                 # Authentication/authorization and schema errors never become retry loops.
                 if isinstance(error, psycopg.OperationalError) and error.sqlstate:
-                    if not error.sqlstate.startswith(("08", "40", "53", "57")):
+                    if not error.sqlstate.startswith(("08", "40", "53", "55", "57")):
                         raise
                 if attempt + 1 == self.attempts:
                     raise

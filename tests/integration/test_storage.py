@@ -234,3 +234,76 @@ def test_cli_success(
     )
     assert main() == 0
     assert json.loads(capsys.readouterr().out)["accepted"] == 2
+
+
+def test_concurrent_stream_source_collision(access: DatabaseAccess) -> None:
+    store = PostgresStore(access.ingest)
+    first = batch()
+    second = Batch(uuid4(), first.stream_id, None, "1", first.records)
+    for item in (first, second):
+        store.capture(item)
+
+    def attempt(item: Batch) -> str:
+        try:
+            store.process(item)
+            return "accepted"
+        except CheckpointConflict:
+            return "conflict"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(attempt, [first, second])) == ["accepted", "conflict"]
+
+
+def test_invalid_database_text_does_not_abort_valid_rows(access: DatabaseAccess) -> None:
+    malformed = json.loads(PAYLOAD)
+    malformed["city"] = "invalid\u0000text"
+    item = batch((json.dumps(malformed).encode(), PAYLOAD))
+    store = PostgresStore(access.ingest)
+    store.capture(item)
+    result = store.process(item)
+    assert result.accepted == 1 and result.rejected == 1
+
+
+def test_alternate_adapter_preserves_original_raw(access: DatabaseAccess) -> None:
+    from fleet_intelligence.contracts.events import Event
+    from fleet_intelligence.ingestion.normalization import normalize
+
+    class EnvelopeDecoder:
+        adapter_version = "test-envelope/1.0"
+        normalization_version = "1.0"
+
+        def decode(self, payload: bytes) -> Event:
+            value = json.loads(payload)
+            return normalize(json.dumps(value["observation"]).encode())
+
+    raw = json.dumps({"observation": json.loads(PAYLOAD)}).encode()
+    item = Batch(uuid4(), uuid4(), None, "1", (raw,), "test-envelope/1.0")
+    with pytest.raises(ValueError, match="adapter_decoder_mismatch"):
+        PostgresStore(access.ingest).capture(item)
+    store = PostgresStore(access.ingest, decoder=EnvelopeDecoder())
+    store.capture(item)
+    assert store.process(item).accepted == 1
+    with psycopg.connect(access.admin_telemetry) as conn:
+        row = conn.execute(
+            "SELECT payload[1],adapter_version FROM restricted.batches WHERE batch_id=%s",
+            (item.batch_id,),
+        ).fetchone()
+        assert row and bytes(row[0]) == raw and row[1] == "test-envelope/1.0"
+    with psycopg.connect(access.intelligence) as conn:
+        assert conn.execute(
+            "SELECT document->>'signal_value' FROM telemetry.events WHERE source_id=%s",
+            (item.source_id,),
+        ).fetchone() == ("10.0",)
+
+
+def test_recovery_requires_original_normalizer_version(access: DatabaseAccess) -> None:
+    from fleet_intelligence.ingestion.decoders import SyntheticJsonDecoder
+
+    class ChangedDecoder(SyntheticJsonDecoder):
+        normalization_version = "2.0"
+
+    item = batch()
+    PostgresStore(access.ingest).capture(item)
+    with pytest.raises(ValueError, match="normalization_version_mismatch"):
+        PostgresStore(access.ingest, decoder=ChangedDecoder()).process(item)
+    assert PostgresStore(access.ingest).process(item).accepted == 1

@@ -31,7 +31,7 @@ def parse_timestamp(value: object) -> datetime:
 
 
 Timestamp = Annotated[datetime, BeforeValidator(parse_timestamp), AfterValidator(utc)]
-Text = Annotated[str, Field(min_length=1, max_length=120)]
+Text = Annotated[str, Field(min_length=1, max_length=120, pattern=r"^[^\x00-\x1f\x7f]+$")]
 Nonnegative = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 
 

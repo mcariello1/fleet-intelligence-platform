@@ -38,3 +38,17 @@ def test_allows_neutral_dependencies() -> None:
 
 def test_intelligence_dependency_boundary() -> None:
     assert not load_guard().check_tree(Path(__file__).resolve().parents[1] / "src")
+
+
+@pytest.mark.parametrize(
+    "package,source",
+    [
+        ("fleet_intelligence.contracts", "from fleet_intelligence.ingestion import service"),
+        ("fleet_intelligence.ingestion", "from fleet_intelligence.evaluation import truth"),
+        ("fleet_intelligence.storage", "import fleet_intelligence.simulations"),
+        ("fleet_intelligence.intelligence", "from fleet_intelligence.storage import provision"),
+        ("fleet_intelligence.intelligence", "from fleet_intelligence.storage import postgres"),
+    ],
+)
+def test_extended_component_boundaries(package: str, source: str) -> None:
+    assert load_guard().forbidden_imports(source, package)

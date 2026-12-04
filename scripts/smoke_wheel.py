@@ -24,8 +24,38 @@ def main() -> None:
         environment = directory / "venv"
         subprocess.run([uv, "venv", "--python", "3.12.16", str(environment)], check=True)
         python = environment / "bin/python"
+        requirements = directory / "runtime-requirements.txt"
         subprocess.run(
-            [uv, "pip", "install", "--offline", "--python", str(python), str(wheels[0])],
+            [
+                uv,
+                "export",
+                "--locked",
+                "--no-dev",
+                "--no-emit-project",
+                "--format",
+                "requirements-txt",
+                "--output-file",
+                str(requirements),
+            ],
+            cwd=root,
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            [uv, "pip", "sync", "--offline", "--python", str(python), str(requirements)],
+            check=True,
+        )
+        subprocess.run(
+            [
+                uv,
+                "pip",
+                "install",
+                "--offline",
+                "--no-deps",
+                "--python",
+                str(python),
+                str(wheels[0]),
+            ],
             check=True,
         )
         subprocess.run(
@@ -38,6 +68,12 @@ def main() -> None:
                 "import fleet_intelligence.intelligence.providers; "
                 "import fleet_intelligence.simulations; "
                 "import fleet_intelligence.evaluation; "
+                "import fleet_intelligence.storage.postgres; "
+                "from fleet_intelligence.contracts.events import Event; "
+                "from importlib.resources import files; "
+                "assert Event.model_json_schema()['additionalProperties'] is False; "
+                "assert files('fleet_intelligence.storage').joinpath("
+                "'migrations/001_telemetry.sql').is_file(); "
                 "from importlib.metadata import version; "
                 "assert fleet_intelligence.__version__ == version('fleet-intelligence'); "
                 "print('PASS: isolated wheel imports and distribution metadata')",

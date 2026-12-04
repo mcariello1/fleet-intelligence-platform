@@ -55,3 +55,9 @@ Following contract commit 1e8920b, implemented migrations, dedicated provisionin
 ## Sprint 02 milestone 03 — replay source and operational interface
 
 Following 5a581fc, implemented provider-neutral source protocol, immutable synthetic JSONL adapter, bounded retries/timeouts, explicit run status, JSON logging/counts/latency, CLI and role-specific configuration. Added 25 unit/integration cases; 78 total tests passed with PostgreSQL. Added optional Compose and ingestion-only benchmark command, with measurement reserved for milestone 04. FR-03/NFR-01–05 and EVAL-001/007 groundwork. ADR-011 records limits and operational boundaries. Agent wall-clock includes execution/approval waits; human active hours unavailable. AI authorship; human review pending.
+
+## Sprint 02 milestone 04 — CI, review fixes and final local validation
+
+Following f16b309, added real PostgreSQL CI, schema/packaging checks, benchmark artifacts and complete setup instructions. Reviewed adapter extensibility, stream concurrency and text validation; fixed these with regression tests. 95 Python tests plus 2 frontend tests pass; strict lint/types, archive/wheel validation and source secret scan pass. Requirements FR-03/NFR-01–05 plus EVAL-001/007 groundwork; full NFR-06 and downstream functionality deferred. ADR-012 records review decisions.
+
+Execution was interrupted by a server restart after the initial benchmark; user requested continuation. Resumed validation completed at 2026-12-04T03:57:23Z (December 3 Pacific). The interruption and exact active subintervals were not measured and are not counted as human active time. Initial run measured 100,000 accepted events in 25.622s and replayed 100,000 duplicates in 24.794s on Apple M5/16 GiB; that preliminary run used a dirty worktree and is not the final benchmark evidence. AI authored and validated changes; human review pending. Publication/CI and final benchmark are next.

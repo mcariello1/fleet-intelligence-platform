@@ -20,7 +20,7 @@ Sprint 01 is execution-plan phase 01. Local issue IDs below serve as the issue b
 | FFI-014 | 14 | Final benchmark and interview evidence | NFR-01–06 |
 | FFI-015 | stretch | Weekly narrative and advanced regressions | FR-11/12 |
 
-Next sprint: phase 02 contracts, units/UTC/missingness, database migrations and actual truth-store access isolation. Final POC acceptance remains blocked until both live providers have been evaluated.
+Sprint 02 implements the approved consolidated contracts/ingestion foundation below. Next domain work is phase 03 deterministic generation, followed by phase 04 injection, including integration with these contracts. Final POC acceptance remains blocked until both live providers have been evaluated.
 
 ## Approved Sprint 02 revision — 2026-12-02
 

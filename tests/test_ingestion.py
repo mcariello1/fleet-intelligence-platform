@@ -252,3 +252,28 @@ def test_cli_missing_configuration_sanitized(
     )
     assert main() == 2
     assert json.loads(capsys.readouterr().out)["error_code"] == "configuration_or_source_invalid"
+
+
+def test_source_failure_and_database_failure_are_sanitized(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    class UnavailableFile(ScriptedSource):
+        def fetch(self, cursor: str | None) -> Batch | None:
+            raise OSError("sensitive-file-name")
+
+    class UnavailableStore(MemoryStore):
+        def checkpoint(self, source_id: UUID, stream_id: UUID) -> str | None:
+            raise psycopg.OperationalError("sensitive-dsn")
+
+    caplog.set_level("INFO", logger="fleet_intelligence.ingestion")
+    report = IngestionService(MemoryStore()).run(UnavailableFile())
+    assert report.error_code == "source_io_error"
+    report = IngestionService(UnavailableStore(), sleep=lambda _: None).run(ScriptedSource())
+    assert report.error_code == "database_error" and report.retries == 2
+    assert "sensitive" not in caplog.text
+
+
+def test_adapter_cannot_skip_checkpoint() -> None:
+    source = ScriptedSource()
+    source.batch = Batch(source.source_id, source.stream_id, "unexpected", "next", (PAYLOAD,))
+    assert IngestionService(MemoryStore()).run(source).error_code == "source_or_checkpoint_invalid"

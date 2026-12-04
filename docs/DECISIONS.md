@@ -53,3 +53,9 @@ Initial adapter reads immutable synthetic JSONL, preserves line bytes, hashes fi
 At most five attempts (default three), exponential waits capped at two seconds each; longer provider-requested backoff yields explicit unavailability. PostgreSQL connection/statement/lock timeouts are 5/10/5 seconds. Retry only transient connection/resource/transaction errors; no authentication retries, no synthetic fallback. JSON logs expose counts and opaque batch IDs, not exception text or payloads. Runtime ingestion reads only its DSN; future inference launchers must use the tested explicit environment allowlist. Administrative access files are operator/test artifacts and must never be mounted in inference processes.
 
 Optional Compose runs only PostgreSQL; native PostgreSQL is also supported. The benchmark replicates a neutral fixture with deterministic UUIDs; it is a load fixture, not a telemetry simulator or performance proof for downstream analysis.
+
+## ADR-012 — Decoder evolution and concurrent stream ownership
+
+Raw adapters and decoders have a typed boundary: a decoder maps preserved source bytes into the neutral Event contract. Adapter names/versions are validated identifiers, not a hardcoded provider list. The default decoder supports synthetic JSONL; a differently wrapped test adapter proves equivalent normalized output without discarding original bytes. Recovery must use the normalization version recorded at raw capture; changing it fails explicitly rather than misreporting provenance.
+
+Acquire the stream lock before the source lock, in separate advisory-lock namespaces. This prevents two sources claiming the same stream concurrently. Event uniqueness remains enforced in SQL. Contracts reject control characters before JSONB insertion so an invalid text record does not abort valid sibling records. No external adapter or new domain requirement is introduced.

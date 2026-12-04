@@ -9,7 +9,7 @@ from psycopg.conninfo import make_conninfo
 from psycopg.types.json import Jsonb
 
 from fleet_intelligence.contracts.ingestion import Batch, Outcome
-from fleet_intelligence.ingestion.normalization import NORMALIZATION_VERSION, normalize
+from fleet_intelligence.ingestion.decoders import Decoder, SyntheticJsonDecoder
 
 
 class CheckpointConflict(ValueError):
@@ -17,11 +17,18 @@ class CheckpointConflict(ValueError):
 
 
 class PostgresStore:
-    def __init__(self, dsn: str, *, before_commit: Callable[[], None] | None = None) -> None:
+    def __init__(
+        self,
+        dsn: str,
+        *,
+        decoder: Decoder | None = None,
+        before_commit: Callable[[], None] | None = None,
+    ) -> None:
         self._dsn = make_conninfo(
             dsn, connect_timeout=5, options="-c statement_timeout=10000 -c lock_timeout=5000"
         )
         self._before_commit = before_commit
+        self._decoder = decoder if decoder is not None else SyntheticJsonDecoder()
 
     def checkpoint(self, source_id: UUID, stream_id: UUID) -> str | None:
         with psycopg.connect(self._dsn) as conn:
@@ -33,7 +40,12 @@ class PostgresStore:
                 raise CheckpointConflict("stream_source_mismatch")
             return str(row[1]) if row else None
 
+    def _check_decoder(self, batch: Batch) -> None:
+        if batch.adapter_version != self._decoder.adapter_version:
+            raise ValueError("adapter_decoder_mismatch")
+
     def capture(self, batch: Batch) -> None:
+        self._check_decoder(batch)
         with psycopg.connect(self._dsn) as conn:
             conn.execute(
                 """INSERT INTO restricted.batches
@@ -47,24 +59,29 @@ class PostgresStore:
                     batch.start,
                     batch.end,
                     batch.adapter_version,
-                    NORMALIZATION_VERSION,
+                    self._decoder.normalization_version,
                     list(batch.records),
                     batch.checksum,
                 ),
             )
 
     def process(self, batch: Batch) -> Outcome:
+        self._check_decoder(batch)
         with psycopg.connect(self._dsn) as conn:
             # Serialize per source, including independent replay streams. Different sources
             # remain independent; database uniqueness is the final identity constraint.
-            key = int.from_bytes(batch.source_id.bytes[:8], "big", signed=True)
-            conn.execute("SELECT pg_advisory_xact_lock(%s)", (key,))
+            # Stream ownership must also serialize across different source IDs.
+            conn.execute("SELECT pg_advisory_xact_lock(2,hashtext(%s))", (str(batch.stream_id),))
+            conn.execute("SELECT pg_advisory_xact_lock(1,hashtext(%s))", (str(batch.source_id),))
             raw = conn.execute(
-                "SELECT checksum, completed_at FROM restricted.batches WHERE batch_id=%s",
+                "SELECT checksum, completed_at, normalization_version FROM restricted.batches "
+                "WHERE batch_id=%s",
                 (batch.batch_id,),
             ).fetchone()
             if not raw or raw[0] != batch.checksum:
                 raise ValueError("raw_capture_required")
+            if raw[2] != self._decoder.normalization_version:
+                raise ValueError("normalization_version_mismatch")
             if raw[1] is not None:
                 return self._outcome(conn, batch.batch_id, replayed=True)
             previous = conn.execute(
@@ -80,7 +97,7 @@ class PostgresStore:
                 FROM STDIN""") as copy:
                 for ordinal, payload in enumerate(batch.records):
                     try:
-                        event = normalize(payload)
+                        event = self._decoder.decode(payload)
                     except (ValueError, UnicodeError, RecursionError, OverflowError):
                         copy.write_row(
                             (
