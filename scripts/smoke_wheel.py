@@ -42,7 +42,7 @@ def main() -> None:
             stdout=subprocess.DEVNULL,
         )
         subprocess.run(
-            [uv, "pip", "sync", "--offline", "--python", str(python), str(requirements)],
+            [uv, "pip", "sync", "--require-hashes", "--python", str(python), str(requirements)],
             check=True,
         )
         subprocess.run(

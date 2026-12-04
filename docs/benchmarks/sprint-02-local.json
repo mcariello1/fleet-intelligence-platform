@@ -1,0 +1,29 @@
+{
+  "scope": "ingestion_only",
+  "events": 100000,
+  "batch_size": 1000,
+  "dataset_sha256": "aa0f08d0c5f0d76643ba98660e387efda3f5e4d557b9507c70f355c7c08657fe",
+  "elapsed_seconds": 56.3705230000196,
+  "events_per_second": 1773.9767998953146,
+  "batch_p50_seconds": 0.532948249951005,
+  "batch_p95_seconds": 0.8400868329918012,
+  "replay_seconds": 53.91210874996614,
+  "replay_duplicates": 100000,
+  "hardware": {
+    "cpu": "Apple M5",
+    "logical_cpus": 10,
+    "memory": "17179869184",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "python": "3.12.16"
+  },
+  "database": "PostgreSQL 18.6 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit",
+  "commit": "79833070ae13e092d476a49344341efa81fd5b74",
+  "tracked_worktree_dirty": false,
+  "limitations": [
+    "Replicated fixture, not representative fleet diversity",
+    "One local source, serial bounded batches; warm OS/database caches",
+    "Excludes fixture generation and database/environment setup",
+    "Includes file fingerprint, validation, raw capture and commits",
+    "Does not measure NFR-06 end-to-end pipeline or external provider latency"
+  ]
+}
